@@ -18,7 +18,7 @@ Agente de atendimento que responde dúvidas frequentes de clientes pelo **Telegr
 
 <!-- Troque pelos seus arquivos em docs/imagens/ -->
 | Pergunta respondida pela IA |
-|---|---|
+|---|
 | ![Conversa com resposta da IA](docs/imagens/03-conversa-ia.png)|
 
 | Workflow no n8n | Planilha (FAQ e Log) |

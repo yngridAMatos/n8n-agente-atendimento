@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 590" width="1300" height="590" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="1300" height="590" fill="#FFFFFF"/>
+<text x="40" y="42" font-size="24" font-weight="bold" fill="#1F4E78">Agente de Atendimento 24/7 com n8n</text>
+<text x="40" y="66" font-size="14" fill="#555">Telegram + Google Sheets + Gemini, com escalonamento para atendente humano e log de tudo</text>
+<rect x="40" y="100" width="170" height="70" rx="10" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+<text x="125.0" y="131.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Cliente</text>
+<text x="125.0" y="151.0" text-anchor="middle" font-size="12" fill="#444">envia uma mensagem</text>
+<rect x="250" y="100" width="170" height="70" rx="10" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+<text x="335.0" y="131.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Telegram Trigger</text>
+<text x="335.0" y="151.0" text-anchor="middle" font-size="12" fill="#444">recebe a mensagem</text>
+<rect x="460" y="100" width="170" height="70" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="545.0" y="131.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Google Sheets</text>
+<text x="545.0" y="151.0" text-anchor="middle" font-size="12" fill="#444">lê a aba FAQ</text>
+<rect x="670" y="100" width="170" height="70" rx="10" fill="#FFF8E1" stroke="#F9A825" stroke-width="2"/>
+<text x="755.0" y="131.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Code</text>
+<text x="755.0" y="151.0" text-anchor="middle" font-size="12" fill="#444">Montar contexto</text>
+<rect x="880" y="100" width="170" height="70" rx="10" fill="#F3E5F5" stroke="#7B1FA2" stroke-width="2"/>
+<text x="965.0" y="131.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Gemini</text>
+<text x="965.0" y="151.0" text-anchor="middle" font-size="12" fill="#444">responde com base na FAQ</text>
+<rect x="1090" y="100" width="170" height="70" rx="10" fill="#FFF8E1" stroke="#F9A825" stroke-width="2"/>
+<text x="1175.0" y="131.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Code</text>
+<text x="1175.0" y="151.0" text-anchor="middle" font-size="12" fill="#444">Ler JSON</text>
+<line x1="210" y1="135.0" x2="250" y2="135.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="420" y1="135.0" x2="460" y2="135.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="630" y1="135.0" x2="670" y2="135.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="840" y1="135.0" x2="880" y2="135.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1050" y1="135.0" x2="1090" y2="135.0" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<polygon points="1175,237 1263,285 1175,333 1087,285" fill="#FFF8E1" stroke="#F9A825" stroke-width="2"/>
+<text x="1175" y="283" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">If</text>
+<text x="1175" y="301" text-anchor="middle" font-size="12" fill="#444">encontrada?</text>
+<line x1="1175" y1="170" x2="1175" y2="237" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="830" y="250" width="180" height="70" rx="10" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+<text x="920.0" y="281.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Telegram</text>
+<text x="920.0" y="301.0" text-anchor="middle" font-size="12" fill="#444">responde ao cliente</text>
+<rect x="590" y="250" width="180" height="70" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="680.0" y="281.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Google Sheets</text>
+<text x="680.0" y="301.0" text-anchor="middle" font-size="12" fill="#444">log (origem = IA)</text>
+<line x1="1087" y1="285" x2="1010" y2="285" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<text x="1050" y="275" text-anchor="middle" font-size="13" font-weight="bold" fill="#2E7D32">sim</text>
+<line x1="830" y1="285" x2="770" y2="285" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1175" y1="333" x2="1175" y2="385" stroke="#555" stroke-width="2"/>
+<text x="1203" y="360" text-anchor="middle" font-size="13" font-weight="bold" fill="#C62828">não</text>
+<line x1="1175" y1="385" x2="940" y2="385" stroke="#555" stroke-width="2"/>
+<line x1="1175" y1="385" x2="1175" y2="420" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<line x1="940" y1="385" x2="940" y2="420" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1085" y="420" width="180" height="70" rx="10" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+<text x="1175.0" y="451.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Telegram</text>
+<text x="1175.0" y="471.0" text-anchor="middle" font-size="12" fill="#444">avisa o cliente</text>
+<rect x="850" y="420" width="180" height="70" rx="10" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+<text x="940.0" y="451.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Telegram</text>
+<text x="940.0" y="471.0" text-anchor="middle" font-size="12" fill="#444">avisa o atendente</text>
+<rect x="610" y="420" width="180" height="70" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="700.0" y="451.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Google Sheets</text>
+<text x="700.0" y="471.0" text-anchor="middle" font-size="12" fill="#444">log (origem = humano)</text>
+<line x1="850" y1="455" x2="790" y2="455" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="540" width="22" height="16" rx="4" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+<text x="70" y="553" font-size="13" fill="#333">Cliente</text>
+<rect x="173" y="540" width="22" height="16" rx="4" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+<text x="203" y="553" font-size="13" fill="#333">Telegram</text>
+<rect x="315" y="540" width="22" height="16" rx="4" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="345" y="553" font-size="13" fill="#333">Google Sheets</text>
+<rect x="502" y="540" width="22" height="16" rx="4" fill="#F3E5F5" stroke="#7B1FA2" stroke-width="2"/>
+<text x="532" y="553" font-size="13" fill="#333">IA (Gemini)</text>
+<rect x="671" y="540" width="22" height="16" rx="4" fill="#FFF8E1" stroke="#F9A825" stroke-width="2"/>
+<text x="701" y="553" font-size="13" fill="#333">Lógica (Code / If)</text>
+</svg>

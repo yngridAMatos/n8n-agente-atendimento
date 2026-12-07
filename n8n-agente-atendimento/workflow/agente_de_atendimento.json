@@ -1,0 +1,542 @@
+{
+  "name": "agente_de_atendimento",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -272,
+        -288
+      ],
+      "id": "37437a81-78ac-4799-98a7-32933841be3b",
+      "name": "Telegram Trigger",
+      "webhookId": "aaa88c52-b03d-4928-87fe-f94b81ffd467",
+      "credentials": {
+        "telegramApi": {
+          "id": "YouLu3uDzYtMlpHI",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "SEU_ID_DA_PLANILHA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "FAQ",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -112,
+        -176
+      ],
+      "id": "c9d619d4-b99d-456c-a4e5-44bceff9c120",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S2wuLIKf27gqsygI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const faq = $input.all()\n  .map(i => `P: ${i.json.pergunta}\\nR: ${i.json.resposta}`)\n  .join('\\n\\n');\n\nconst msg = $('Telegram Trigger').first().json.message;\n\nreturn [{\n  json: {\n    faq,\n    pergunta: msg.text,\n    chat_id: msg.chat.id,\n    usuario: msg.from.first_name\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        48,
+        -112
+      ],
+      "id": "8961f1e0-f098-4a30-9aff-ea2c93c151f1",
+      "name": "Montar contexto"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "Você é um atendente virtual educado e objetivo.\nResponda SOMENTE com base na BASE fornecida.\nSe a base não contiver a resposta, não invente.\nRetorne apenas JSON neste formato, sem texto extra:\n{\"encontrada\": true, \"resposta\": \"texto para o cliente\"}\nSe não encontrar, use {\"encontrada\": false, \"resposta\": \"\"}.",
+              "role": "model"
+            },
+            {
+              "content": "=BASE:\n{{ $json.faq }}\n\nPERGUNTA DO CLIENTE:\n{{ $json.pergunta }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -320,
+        96
+      ],
+      "id": "93736fe1-488f-4ba9-8737-f8071c00d1a2",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "7BLYAMrwOGx6Cgdx",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "32effb59-9b0e-4a76-b6eb-e7969f456cc2",
+              "leftValue": "={{ $json.encontrada }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        128,
+        176
+      ],
+      "id": "acf9d338-83fc-4d85-9d6b-90db4d728994",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.resposta }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        320,
+        -16
+      ],
+      "id": "10af4fb6-d940-4f65-a5fb-738dfab56a16",
+      "name": "responder o cliente",
+      "webhookId": "5a693bbb-70f9-4eec-b2e8-551838898fc8",
+      "credentials": {
+        "telegramApi": {
+          "id": "YouLu3uDzYtMlpHI",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "Não encontrei essa informação, mas já encaminhei para um atendente. Em breve retornamos! 🙂",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        320,
+        160
+      ],
+      "id": "b801f9fc-342b-458f-902c-260eaab2d17c",
+      "name": "escalar para humano: cliente",
+      "webhookId": "49a02bc5-984e-40e4-841a-3e436215fda2",
+      "credentials": {
+        "telegramApi": {
+          "id": "YouLu3uDzYtMlpHI",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "SEU_CHAT_ID",
+        "text": "=⚠️ Nova pergunta de {{ $('Ler JSON').item.json.usuario }} (chat {{ $('Ler JSON').item.json.chat_id }}): {{ $('Ler JSON').item.json.pergunta }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        320,
+        336
+      ],
+      "id": "f6ad0c5d-bdda-4e2f-833e-0b08dc03e595",
+      "name": "escalar para humano: atendente",
+      "webhookId": "1fb96256-4cf3-41b1-a251-a38052ca5359",
+      "credentials": {
+        "telegramApi": {
+          "id": "YouLu3uDzYtMlpHI",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "SEU_ID_DA_PLANILHA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Log",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "origem": "humano",
+            "data": "={{ $now.toISO() }}",
+            "chat_id": "={{ $('Ler JSON').item.json.chat_id }}",
+            "usuario": "={{ $('Ler JSON').item.json.usuario }}",
+            "pergunta": "={{ $('Ler JSON').item.json.pergunta }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "data",
+              "displayName": "data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "usuario",
+              "displayName": "usuario",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "pergunta",
+              "displayName": "pergunta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resposta",
+              "displayName": "resposta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "origem",
+              "displayName": "origem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        352
+      ],
+      "id": "6f499a55-efee-4e35-8520-bbd466f8031f",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S2wuLIKf27gqsygI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "SEU_ID_DA_PLANILHA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Log",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "data": "={{ $now.toISO() }}",
+            "chat_id": "={{ $('Ler JSON').item.json.chat_id }}",
+            "usuario": "={{ $('Ler JSON').item.json.usuario }}",
+            "pergunta": "={{ $('Ler JSON').item.json.pergunta }}",
+            "resposta": "={{ $('Ler JSON').item.json.resposta }}",
+            "origem": "IA"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "data",
+              "displayName": "data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "chat_id",
+              "displayName": "chat_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "usuario",
+              "displayName": "usuario",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "pergunta",
+              "displayName": "pergunta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "resposta",
+              "displayName": "resposta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "origem",
+              "displayName": "origem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        544,
+        -16
+      ],
+      "id": "958b0a5b-19cd-4667-91f4-a89afa828972",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "S2wuLIKf27gqsygI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst raw =\n  item.content?.parts?.[0]?.text ??\n  item.candidates?.[0]?.content?.parts?.[0]?.text ??\n  item.message?.content ??\n  item.output?.[0]?.content?.[0]?.text ??\n  item.text ??\n  '';\n\nconst ctx = $('Montar contexto').first().json;\n\nlet parsed;\ntry {\n  const limpo = String(raw).replace(/```json|```/g, '').trim();\n  parsed = JSON.parse(limpo);\n} catch (e) {\n  parsed = { encontrada: false, resposta: '' };\n}\n\nreturn [{\n  json: {\n    ...ctx,\n    encontrada: parsed.encontrada === true,\n    resposta: parsed.resposta || ''\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        96
+      ],
+      "id": "11bebfb2-12d0-4d9a-82e0-c66b1b20fb2f",
+      "name": "Ler JSON"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Montar contexto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar contexto": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Ler JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "responder o cliente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "escalar para humano: atendente",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "escalar para humano: cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "escalar para humano: atendente": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "responder o cliente": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler JSON": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fffb8981-cc17-4253-a956-0430b88c9517",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "id": "rdYbxcQSk96lRHQE",
+  "tags": []
+}

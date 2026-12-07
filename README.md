@@ -36,7 +36,7 @@ Agente de atendimento que responde dúvidas frequentes de clientes pelo **Telegr
    - `encontrada = true`: responde ao cliente e registra no Log com `origem = IA`.
    - `encontrada = false`: avisa o cliente, notifica o atendente e registra no Log com `origem = humano`.
 
-Em vez de procurar a pergunta exata na planilha (o que falha quando o cliente escreve de outro jeito), a FAQ inteira vai como contexto para o modelo. Isso funciona bem para bases de até algumas centenas de linhas. Para bases maiores, o ideal é usar busca semântica (veja [Próximos passos](#-próximos-passos)).
+Em vez de procurar a pergunta exata na planilha (o que falha quando o cliente escreve de outro jeito), a FAQ inteira vai como contexto para o modelo. Isso funciona bem para bases de até algumas centenas de linhas. Para bases maiores, o ideal é usar busca semântica (veja [Próximos passos](#próximos-passos)).
 
 ## Ferramentas
 
@@ -67,7 +67,7 @@ Em vez de procurar a pergunta exata na planilha (o que falha quando o cliente es
 - Conta no Telegram.
 - Conta Google (Sheets).
 - Chave da API do Gemini (a [Google AI Studio](https://aistudio.google.com) oferece plano gratuito com limites).
-- **Se estiver rodando o n8n localmente:** uma URL HTTPS pública apontando para ele, porque o Telegram não aceita webhook em `localhost`. Veja [Rodando localmente](#-rodando-localmente).
+- **Se estiver rodando o n8n localmente:** uma URL HTTPS pública apontando para ele, porque o Telegram não aceita webhook em `localhost`. Veja [Rodando localmente](#rodando-localmente).
 
 ## Como instalar
 
@@ -89,7 +89,7 @@ Em vez de procurar a pergunta exata na planilha (o que falha quando o cliente es
 1. No n8n, crie um workflow novo e use **⋯ → Import from File**, escolhendo `workflow/agente_de_atendimento.json`.
 2. Crie as credenciais e associe aos nodes:
    - **Telegram API**: cole o token do bot.
-   - **Google Sheets OAuth2**: veja [Credencial do Google](#-credencial-do-google-sheets-n8n-local).
+   - **Google Sheets OAuth2**: veja [Credencial do Google](#credencial-do-google-sheets-n8n-local).
    - **Google Gemini (PaLM) API**: cole a chave da API do Gemini.
 3. Nos **3 nodes do Google Sheets**, substitua `SEU_ID_DA_PLANILHA` pelo ID da sua planilha.
 4. No node **`escalar para humano: atendente`**, substitua `SEU_CHAT_ID` pelo `chat_id` do atendente.

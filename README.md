@@ -4,7 +4,7 @@ Agente de atendimento que responde dúvidas frequentes de clientes pelo **Telegr
 
 ![Diagrama do fluxo](docs/diagrama.png)
 
-## ✨ O que ele faz
+## O que ele faz
 
 - Recebe mensagens dos clientes pelo Telegram, a qualquer hora.
 - Consulta a aba **FAQ** do Google Sheets e envia a base como contexto para o Gemini.
@@ -14,10 +14,10 @@ Agente de atendimento que responde dúvidas frequentes de clientes pelo **Telegr
 
 > O Log mostra quais perguntas chegam ao atendente. Filtrando a coluna `origem` por `humano`, você descobre o que falta adicionar na FAQ.
 
-## 🎬 Demonstração
+## Demonstração
 
 <!-- Troque pelos seus arquivos em docs/imagens/ -->
-| Pergunta respondida pela IA ||
+| Pergunta respondida pela IA |
 |---|---|
 | ![Conversa com resposta da IA](docs/imagens/03-conversa-ia.png)|
 
@@ -25,7 +25,7 @@ Agente de atendimento que responde dúvidas frequentes de clientes pelo **Telegr
 |---|---|
 | ![Workflow no n8n](docs/imagens/01-workflow-n8n.png) | ![Planilha](docs/imagens/04-planilha-log.png) |
 
-## 🧩 Como funciona
+## Como funciona
 
 1. **Telegram Trigger** recebe a mensagem do cliente.
 2. **Google Sheets** lê todas as linhas da aba `FAQ`.
@@ -38,7 +38,7 @@ Agente de atendimento que responde dúvidas frequentes de clientes pelo **Telegr
 
 Em vez de procurar a pergunta exata na planilha (o que falha quando o cliente escreve de outro jeito), a FAQ inteira vai como contexto para o modelo. Isso funciona bem para bases de até algumas centenas de linhas. Para bases maiores, o ideal é usar busca semântica (veja [Próximos passos](#-próximos-passos)).
 
-## 🛠️ Ferramentas
+## Ferramentas
 
 | Ferramenta | Uso |
 |---|---|
@@ -47,7 +47,7 @@ Em vez de procurar a pergunta exata na planilha (o que falha quando o cliente es
 | Google Sheets | Base de FAQ e log |
 | Google Gemini API | Geração das respostas |
 
-## 📁 Estrutura do repositório
+## Estrutura do repositório
 
 ```
 ├── README.md
@@ -61,7 +61,7 @@ Em vez de procurar a pergunta exata na planilha (o que falha quando o cliente es
     └── imagens/                      # prints do projeto
 ```
 
-## ✅ Pré-requisitos
+## Pré-requisitos
 
 - n8n instalado (Cloud ou local). Este projeto foi testado com o n8n **local**, iniciado pelo terminal.
 - Conta no Telegram.
@@ -69,7 +69,7 @@ Em vez de procurar a pergunta exata na planilha (o que falha quando o cliente es
 - Chave da API do Gemini (a [Google AI Studio](https://aistudio.google.com) oferece plano gratuito com limites).
 - **Se estiver rodando o n8n localmente:** uma URL HTTPS pública apontando para ele, porque o Telegram não aceita webhook em `localhost`. Veja [Rodando localmente](#-rodando-localmente).
 
-## 🚀 Como instalar
+## Como instalar
 
 ### 1. Crie a planilha
 
@@ -104,7 +104,7 @@ Em vez de procurar a pergunta exata na planilha (o que falha quando o cliente es
 2. Confira as linhas na aba `Log`.
 3. Ative o workflow no toggle **Active** / **Publish**.
 
-## 🏠 Rodando localmente
+## Rodando localmente
 
 O Telegram só envia mensagens para URLs **HTTPS** públicas. Com o n8n local, você precisa de um túnel.
 
@@ -127,7 +127,7 @@ Observações:
 - A URL do `trycloudflare.com` **muda a cada reinício**. Ao trocar, reinicie o n8n com a nova `WEBHOOK_URL` e **desative e reative** o workflow para o Telegram registrar o novo webhook.
 - O computador, o túnel e o n8n precisam ficar ligados para o bot responder. Para uso 24/7 de verdade, use o n8n Cloud ou hospede em um servidor (Docker em uma VPS).
 
-## 🔑 Credencial do Google Sheets (n8n local)
+## Credencial do Google Sheets (n8n local)
 
 No n8n local, é preciso criar o próprio acesso OAuth:
 
@@ -136,21 +136,21 @@ No n8n local, é preciso criar o próprio acesso OAuth:
 3. Crie um **ID do cliente OAuth** do tipo *Aplicativo da Web*, adicionando em *URIs de redirecionamento autorizados* a **OAuth Redirect URL** que o n8n mostra ao criar a credencial.
 4. Cole o **Client ID** e o **Client Secret** no n8n e clique em **Sign in with Google**.
 
-## 🔒 Segurança e privacidade
+## Segurança e privacidade
 
 - **Nunca publique** o token do Telegram, a chave do Gemini nem o Client Secret do Google. O arquivo do workflow não contém esses dados, mas confira antes de subir qualquer alteração.
 - O `workflow/agente_de_atendimento.json` usa os marcadores `SEU_ID_DA_PLANILHA` e `SEU_CHAT_ID`. Não os substitua por valores reais antes de commitar.
 - A aba `Log` guarda o `chat_id`, o nome e as mensagens dos clientes. Em um uso real, trate esses dados conforme a **LGPD** (informe o cliente, limite o acesso à planilha e defina por quanto tempo guardar).
 - A IA responde apenas com base na FAQ, mas revise as respostas cadastradas, pois elas são o que o cliente vai receber.
 
-## ⚠️ Limitações
+## Limitações
 
 - Envia a FAQ inteira a cada pergunta: o custo e o tamanho do prompt crescem com a base.
 - Não tem memória de conversa: cada mensagem é tratada isoladamente.
 - O plano gratuito do Gemini tem limite de requisições. Em caso de erro da IA, o fluxo pode encaminhar a pergunta ao atendente.
 - O modelo do Gemini usado no workflow pode ser descontinuado com o tempo. Se isso acontecer, escolha outro modelo da família Flash no node **Message a model**.
 
-## 🔭 Próximos passos
+## Próximos passos
 
 - [ ] Memória de conversa com o node **AI Agent** (sessão por `chat_id`).
 - [ ] Busca semântica com vector store (Supabase, Pinecone ou Qdrant) para FAQs grandes.
@@ -159,7 +159,7 @@ No n8n local, é preciso criar o próprio acesso OAuth:
 - [ ] Resposta do atendente voltando para o cliente pelo próprio bot.
 - [ ] Alerta de erro com um **Error Workflow**.
 
-## 👩‍💻 Autora
+## Autora
 
 **Ingridy Abrantes de Matos**
 [GitHub](https://github.com/yngridAMatos) · [LinkedIn](https://linkedin.com/in/ingridymatos)
